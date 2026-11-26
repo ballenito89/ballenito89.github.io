@@ -1,0 +1,99 @@
+{
+  "name": "Ramiro Aleem Tapia Torres",
+  "location": "Ensenada, Baja California",
+  "email": "betryhex88@hotmail.com",
+  "github": "https://github.com/ballenito89",
+  "linkedin": "https://www.linkedin.com/in/ramiro-tapia-710414452",
+  "updated": "2026-11-26",
+  "title": {
+    "es": "Estudiante de Ingeniería en Electrónica",
+    "en": "Electronics Engineering Student"
+  },
+  "focus": {
+    "es": "Diseño electrónico · Hardware y PCB · Sistemas Digitales · Instrumentación",
+    "en": "Electronic design · Hardware & PCB · Digital systems · Instrumentation"
+  },
+  "intro": {
+    "es": "Diseño circuitos y PCB para sistemas digitales e instrumentación. Mi trabajo académico incluye integración de microcontroladores en sistemas embebidos, acondicionamiento de sensores y prototipado. Busco oportunidades en diseño electrónico de hardware y PCB.",
+    "en": "I design circuits and printed circuit boards for digital systems and instrumentation. My academic projects span microcontroller integration upon embedded systems, sensor conditioning, and bench testing. I am seeking opportunities in hardware and PCB design."
+  },
+  "school": {
+    "es": "Universidad Autónoma de Baja California (UABC)",
+    "en": "Autonomous University of Baja California (UABC)"
+  },
+  "degree": {
+    "es": "Ingeniería en Electrónica",
+    "en": "Electronics Engineering"
+  },
+  "study": {
+    "es": "8.º semestre · Desde 2023",
+    "en": "8th semester · Enrolled since 2023"
+  },
+  "language": {
+    "es": "Inglés avanzado (autoevaluación).",
+    "en": "Advanced English (self-assessed)."
+  },
+  "skills": [
+    {
+      "group": {
+        "es": "Hardware y PCB",
+        "en": "Hardware and PCB"
+      },
+      "items": {
+        "es": "Diseño de esquemáticos y ruteo de PCB en software CAD, y montaje SMD y de agujero pasante.",
+        "en": "Schematic design and PCB routing in CAD software, and surface-mount and through-hole assembly."
+      },
+      "projects": [
+        "robot-seguidor",
+        "master-control-2"
+      ]
+    },
+    {
+      "group": {
+        "es": "Sistemas embebidos",
+        "en": "Embedded systems"
+      },
+      "items": {
+        "es": "Qualcomm Dragonwing QRB2210 - STM32U585, ESP32-C3, PIC18F4550, C/C++ para Arduino, Arduino IDE, Interfaz Nextion, Arduino App Lab, Sistema operativo Debian (Linux), Herramientas de Inteligencia Artificial, buses I²C, SPI y UART.",
+        "en": "Qualcomm Dragonwing QRB2210 - STM32U585, ESP32-C3, PIC18F4550, C/C++ for Arduino, Arduino IDE, Nextion HMI, Arduino App Lab, Debian Operative system (Linux), Artificial Intelligence Tools, I²C, SPI and UART buses."
+      },
+      "projects": [
+        "nora",
+        "master-control"
+      ]
+    },
+    {
+      "group": {
+        "es": "Instrumentación y control",
+        "en": "Instrumentation and control"
+      },
+      "items": {
+        "es": "Acondicionamiento de termistores, Acondicionamiento de sensores con Amplificadores de instrumentación y Diseño analógico, Verificación de continuidad y pines; Software para instrumentación virtual (LabVIEW), PWM y control PID.",
+        "en": "Thermistor signal conditioning, Sensor conditioning with Instrumentation amplifiers and analog design, Pad continuity checks; Virtual Instrumentation software (LabVIEW), PWM and PID control."
+      },
+      "projects": [
+        "ambientometro",
+        "robot-seguidor"
+      ]
+    }
+  ],
+  "hero": {
+    "project": "nora",
+    "image": "nora-pcb.jpg",
+    "alt": {
+      "es": "Pistas, vías y contorno de la capa posterior de la PCB de NORA.",
+      "en": "Traces, vias and outline of the rear copper layer of the NORA PCB."
+    },
+    "caption": {
+      "es": "NORA · Capa de cobre posterior",
+      "en": "NORA · Rear copper layer"
+    }
+  },
+  "portrait": {
+    "file": "ramiro-tapia.jpg",
+    "alt": {
+      "es": "Retrato de Ramiro Aleem Tapia Torres.",
+      "en": "Portrait of Ramiro Aleem Tapia Torres."
+    }
+  }
+}

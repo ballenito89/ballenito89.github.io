@@ -1,0 +1,1174 @@
+[
+  {
+    "slug": "nora",
+    "team": 4,
+    "featured": true,
+    "tags": [
+      {
+        "es": "Instrumentación",
+        "en": "Instrumentation"
+      },
+      {
+        "es": "ESP32-C3",
+        "en": "ESP32-C3"
+      },
+      {
+        "es": "PCB",
+        "en": "PCB"
+      }
+    ],
+    "image": "nora.jpg",
+    "alt": {
+      "es": "Prototipo de NORA con módulos cableados sobre protoboard y un indicador encendido.",
+      "en": "NORA breadboard prototype with wired modules and a lit indicator."
+    },
+    "context": {
+      "es": "Sistemas Embebidos · UABC",
+      "en": "Embedded Systems · UABC"
+    },
+    "period": {
+      "es": "Ciclo 2026-2",
+      "en": "2026-2 term"
+    },
+    "title": {
+      "es": "NORA · Monitor biomédico",
+      "en": "NORA · Biomedical monitor"
+    },
+    "status": {
+      "es": "Prototipo en desarrollo",
+      "en": "Prototype in development"
+    },
+    "summary": {
+      "es": "Un nodo portátil envía señales ópticas, térmicas e inerciales a una estación local por Wi-Fi.",
+      "en": "A wearable node sends optical, temperature and motion data to a local station over Wi-Fi."
+    },
+    "role": {
+      "es": "Diseñé el circuito completo y la PCB, monté el prototipo en protoboard y participé en la programación del ESP32-C3.",
+      "en": "I designed the circuit and PCB, assembled the breadboard prototype and contributed to ESP32-C3 firmware."
+    },
+    "cv": {
+      "es": "Diseñé el circuito y una PCB de seis capas, monté el prototipo en protoboard y participé en el firmware del ESP32-C3.",
+      "en": "Designed the circuit and a six-layer PCB, assembled the breadboard prototype and contributed to ESP32-C3 firmware."
+    },
+    "problem": {
+      "es": "El equipo buscó observar cambios entre rondas de supervisión posquirúrgica. El objetivo del prototipo es reunir pulso, SpO₂, temperatura y movimiento en una estación de monitoreo.",
+      "en": "The team wanted to observe changes between postoperative rounds. The prototype brings pulse, SpO₂, temperature and motion readings into one monitoring station."
+    },
+    "solution": {
+      "es": "El ESP32-C3 adquiere las señales y agrupa las lecturas. Un Arduino UNO Q crea la red Wi-Fi local, recibe la telemetría y alimenta el tablero. El asistente conversacional con un modelo de lenguaje forma parte del alcance previsto.",
+      "en": "The ESP32-C3 acquires signals and batches readings. An Arduino UNO Q hosts the local Wi-Fi network, receives telemetry and supplies the dashboard. A language-model assistant is part of the intended scope."
+    },
+    "hardware": {
+      "es": "El MAX30102 capta la señal óptica y el MPU-6050 registra movimiento. Un puente con termistor NTC y un INA333 acondicionan la señal de temperatura para el ADC. La PCB de seis capas quedó en diseño.",
+      "en": "A MAX30102 acquires the optical signal and an MPU-6050 senses motion. An NTC bridge and INA333 condition the temperature signal for the ADC. The six-layer PCB reached the layout stage."
+    },
+    "software": {
+      "es": "El firmware separa adquisición y transmisión con tareas de FreeRTOS. Lee los sensores digitales por I²C y transmite lotes JSON por HTTP.",
+      "en": "FreeRTOS tasks separate acquisition from transmission. The firmware reads digital sensors over I²C and transmits JSON batches over HTTP."
+    },
+    "result": {
+      "es": "El prototipo en protoboard transmitió lecturas al tablero. El equipo evaluó las alertas de caída con eventos simulados en PC. La exactitud frente a instrumentos de referencia y el consumo del brazalete siguen pendientes.",
+      "en": "The breadboard prototype transmitted readings to the dashboard. The team tested fall alerts with simulated events on a PC. Measurement accuracy against reference instruments and wearable power consumption remain open."
+    },
+    "improve": {
+      "es": "Siguiente prueba propuesta: registrar lecturas pareadas con instrumentos de referencia y medir corriente durante una sesión de transmisión.",
+      "en": "Proposed next test: log paired reference readings and measure current during a transmission session."
+    },
+    "gallery": [],
+    "blocks": [
+      {
+        "label": {
+          "es": "Señales del brazalete",
+          "en": "Wearable signals"
+        },
+        "detail": {
+          "es": "NTC + INA333 · MAX30102 · MPU-6050",
+          "en": "NTC + INA333 · MAX30102 · MPU-6050"
+        }
+      },
+      {
+        "label": {
+          "es": "Adquisición",
+          "en": "Acquisition"
+        },
+        "detail": {
+          "es": "ESP32-C3 · ADC e I²C",
+          "en": "ESP32-C3 · ADC and I²C"
+        }
+      },
+      {
+        "label": {
+          "es": "Telemetría",
+          "en": "Telemetry"
+        },
+        "detail": {
+          "es": "Wi-Fi · HTTP · JSON",
+          "en": "Wi-Fi · HTTP · JSON"
+        }
+      },
+      {
+        "label": {
+          "es": "Estación local",
+          "en": "Local station"
+        },
+        "detail": {
+          "es": "Arduino UNO Q · tablero y alertas",
+          "en": "Arduino UNO Q · dashboard and alerts"
+        }
+      }
+    ],
+    "designs": [
+      {
+        "kind": "schematic",
+        "file": "nora-esquematico.pdf",
+        "title": {
+          "es": "Esquemático completo",
+          "en": "Complete schematic"
+        },
+        "subtitle": {
+          "es": "1 hoja · Carga, regulación, ESP32-C3, termistor NTC con INA333, MAX30102 y MPU-6050",
+          "en": "1 sheet · Charging, regulation, ESP32-C3, NTC thermistor with INA333, MAX30102 and MPU-6050"
+        },
+        "sheets": [
+          {
+            "image": "nora-sch-01.png",
+            "page": 1,
+            "short": "1/1",
+            "caption": {
+              "es": "Esquemático completo de NORA (NORA.kicad_sch)",
+              "en": "Complete NORA schematic (NORA.kicad_sch)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "pcb",
+        "file": "nora-pcb.pdf",
+        "title": {
+          "es": "Diseño de PCB de seis capas",
+          "en": "Six-layer PCB layout"
+        },
+        "subtitle": {
+          "es": "6 capas de cobre, pasta, serigrafía, máscara antisoldante y contorno (13 vistas)",
+          "en": "6 copper layers, paste, silkscreen, solder mask and board outline (13 views)"
+        },
+        "sheets": [
+          {
+            "image": "nora-pcb-01.png",
+            "page": 1,
+            "short": "F.Cu",
+            "caption": {
+              "es": "F.Cu · Cobre frontal",
+              "en": "F.Cu · Front copper"
+            }
+          },
+          {
+            "image": "nora-pcb-02.png",
+            "page": 2,
+            "short": "In1.Cu",
+            "caption": {
+              "es": "In1.Cu · Capa interna 1",
+              "en": "In1.Cu · Inner copper 1"
+            }
+          },
+          {
+            "image": "nora-pcb-03.png",
+            "page": 3,
+            "short": "In2.Cu",
+            "caption": {
+              "es": "In2.Cu · Capa interna 2",
+              "en": "In2.Cu · Inner copper 2"
+            }
+          },
+          {
+            "image": "nora-pcb-04.png",
+            "page": 4,
+            "short": "In3.Cu",
+            "caption": {
+              "es": "In3.Cu · Capa interna 3",
+              "en": "In3.Cu · Inner copper 3"
+            }
+          },
+          {
+            "image": "nora-pcb-05.png",
+            "page": 5,
+            "short": "In4.Cu",
+            "caption": {
+              "es": "In4.Cu · Capa interna 4",
+              "en": "In4.Cu · Inner copper 4"
+            }
+          },
+          {
+            "image": "nora-pcb-06.png",
+            "page": 6,
+            "short": "B.Cu",
+            "caption": {
+              "es": "B.Cu · Cobre posterior",
+              "en": "B.Cu · Back copper"
+            }
+          },
+          {
+            "image": "nora-pcb-07.png",
+            "page": 7,
+            "short": "F.Paste",
+            "caption": {
+              "es": "F.Paste · Pasta frontal",
+              "en": "F.Paste · Front solder paste"
+            }
+          },
+          {
+            "image": "nora-pcb-08.png",
+            "page": 8,
+            "short": "B.Paste",
+            "caption": {
+              "es": "B.Paste · Pasta posterior",
+              "en": "B.Paste · Back solder paste"
+            }
+          },
+          {
+            "image": "nora-pcb-09.png",
+            "page": 9,
+            "short": "F.Silkscreen",
+            "caption": {
+              "es": "F.Silkscreen · Serigrafía frontal",
+              "en": "F.Silkscreen · Front silkscreen"
+            }
+          },
+          {
+            "image": "nora-pcb-10.png",
+            "page": 10,
+            "short": "B.Silkscreen",
+            "caption": {
+              "es": "B.Silkscreen · Serigrafía posterior",
+              "en": "B.Silkscreen · Back silkscreen"
+            }
+          },
+          {
+            "image": "nora-pcb-11.png",
+            "page": 11,
+            "short": "F.Mask",
+            "caption": {
+              "es": "F.Mask · Máscara frontal",
+              "en": "F.Mask · Front solder mask"
+            }
+          },
+          {
+            "image": "nora-pcb-12.png",
+            "page": 12,
+            "short": "B.Mask",
+            "caption": {
+              "es": "B.Mask · Máscara posterior",
+              "en": "B.Mask · Back solder mask"
+            }
+          },
+          {
+            "image": "nora-pcb-13.png",
+            "page": 13,
+            "short": "Edge.Cuts",
+            "caption": {
+              "es": "Edge.Cuts · Contorno de placa",
+              "en": "Edge.Cuts · Board outline"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "robot-seguidor",
+    "team": 6,
+    "featured": true,
+    "tags": [
+      {
+        "es": "Control digital",
+        "en": "Digital control"
+      },
+      {
+        "es": "KiCad",
+        "en": "KiCad"
+      },
+      {
+        "es": "PID",
+        "en": "PID"
+      }
+    ],
+    "image": "robot.jpg",
+    "alt": {
+      "es": "Vista superior del robot con dos motores, tarjeta de control y arreglo frontal de sensores.",
+      "en": "Top view of the robot with two motors, a controller board and a front sensor array."
+    },
+    "context": {
+      "es": "Control Digital · UABC",
+      "en": "Digital Control · UABC"
+    },
+    "period": {
+      "es": "Mayo de 2026",
+      "en": "May 2026"
+    },
+    "title": {
+      "es": "Robot seguidor de líneas",
+      "en": "Line-following robot"
+    },
+    "status": {
+      "es": "Probado en pista",
+      "en": "Track tested"
+    },
+    "summary": {
+      "es": "Una PCB propia integra ocho sensores reflectivos y el accionamiento de dos motores para seguir una línea.",
+      "en": "A custom PCB connects eight reflectance sensors and a dual-motor drive to follow a line."
+    },
+    "role": {
+      "es": "Diseñé el circuito completo y la PCB. Apoyé la implementación del PID y verifiqué continuidad y correspondencia de pines.",
+      "en": "I designed the circuit and PCB, supported PID implementation and checked continuity and pin assignments."
+    },
+    "cv": {
+      "es": "Diseñé el circuito y la PCB en KiCad y apoyé la implementación del PID. El equipo completó la pista y redujo la velocidad en curvas cerradas.",
+      "en": "Designed the circuit and PCB in KiCad and supported PID implementation. The team completed the track, reducing speed on tight curves."
+    },
+    "problem": {
+      "es": "El vehículo debía mantener la línea negra bajo el arreglo óptico incluso cuando los dos motores respondían de manera distinta.",
+      "en": "The vehicle had to keep a black line under its optical array even when the two motors responded differently."
+    },
+    "solution": {
+      "es": "El QTR-8A estima la posición de la línea. El ESP32-WROOM calcula el error respecto al centro y aplica correcciones opuestas al PWM de los motores por medio del TB6612FNG.",
+      "en": "A QTR-8A supplies line position. The ESP32-WROOM computes the offset from center and applies opposite PWM corrections to the motors through a TB6612FNG."
+    },
+    "hardware": {
+      "es": "PCB diseñada en KiCad, arreglo infrarrojo analógico de ocho canales, puente H doble, dos motorreductores de corriente directa y batería LiPo.",
+      "en": "KiCad PCB, eight-channel analog infrared array, dual H-bridge, two geared DC motors and a LiPo battery."
+    },
+    "software": {
+      "es": "El equipo usó Arduino IDE y QTRSensors. El programa calibra el arreglo óptico antes del arranque y limita el término integral.",
+      "en": "The team used Arduino IDE and QTRSensors. The firmware calibrates the optical array before starting and limits the integral term."
+    },
+    "result": {
+      "es": "La prueba en pista documentó seguimiento estable en rectas y corrección en curvas suaves. En curvas cerradas fue necesario reducir la velocidad para completar el recorrido.",
+      "en": "Track tests showed stable straight-line tracking and correction through gentle turns. Tight turns required a lower speed to complete the course."
+    },
+    "improve": {
+      "es": "Verificar continuidad y pines antes de ajustar ganancias me ayudó a distinguir fallas de montaje de problemas de control.",
+      "en": "Checking continuity and pin assignments before tuning gains helped me distinguish assembly faults from control problems."
+    },
+    "gallery": [],
+    "blocks": [
+      {
+        "label": {
+          "es": "Posición",
+          "en": "Position"
+        },
+        "detail": {
+          "es": "Arreglo óptico QTR-8A",
+          "en": "QTR-8A optical array"
+        }
+      },
+      {
+        "label": {
+          "es": "Corrección",
+          "en": "Correction"
+        },
+        "detail": {
+          "es": "ESP32-WROOM · PID",
+          "en": "ESP32-WROOM · PID"
+        }
+      },
+      {
+        "label": {
+          "es": "Potencia",
+          "en": "Motor drive"
+        },
+        "detail": {
+          "es": "PWM · TB6612FNG",
+          "en": "PWM · TB6612FNG"
+        }
+      },
+      {
+        "label": {
+          "es": "Movimiento",
+          "en": "Motion"
+        },
+        "detail": {
+          "es": "Dos motores de corriente directa",
+          "en": "Two DC motors"
+        }
+      }
+    ],
+    "designs": [
+      {
+        "kind": "schematic",
+        "file": "robot-esquematico.pdf",
+        "title": {
+          "es": "Esquemático completo",
+          "en": "Complete schematic"
+        },
+        "subtitle": {
+          "es": "1 hoja · Regulación 3.3 V, ESP32-DevKitC-32E, puente H doble TB6612FNG y conector para arreglo QTR-8A",
+          "en": "1 sheet · 3.3 V regulation, ESP32-DevKitC-32E, TB6612FNG dual H-bridge and QTR-8A array header"
+        },
+        "sheets": [
+          {
+            "image": "robot-sch-01.png",
+            "page": 1,
+            "short": "1/1",
+            "caption": {
+              "es": "Esquemático completo del robot seguidor de líneas (PF_cr_b.kicad_sch)",
+              "en": "Complete line-following robot schematic (PF_cr_b.kicad_sch)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "pcb",
+        "file": "robot-pcb.pdf",
+        "title": {
+          "es": "Diseño de PCB",
+          "en": "PCB layout"
+        },
+        "subtitle": {
+          "es": "Capas de cobre frontal y posterior, pasta, serigrafía, máscara antisoldante y contorno (7 vistas)",
+          "en": "Front and back copper, paste, silkscreen, solder mask and board outline (7 views)"
+        },
+        "sheets": [
+          {
+            "image": "robot-pcb-01.png",
+            "page": 1,
+            "short": "F.Cu",
+            "caption": {
+              "es": "F.Cu · Cobre frontal",
+              "en": "F.Cu · Front copper"
+            }
+          },
+          {
+            "image": "robot-pcb-02.png",
+            "page": 2,
+            "short": "B.Cu",
+            "caption": {
+              "es": "B.Cu · Cobre posterior",
+              "en": "B.Cu · Back copper"
+            }
+          },
+          {
+            "image": "robot-pcb-03.png",
+            "page": 3,
+            "short": "F.Paste",
+            "caption": {
+              "es": "F.Paste · Pasta frontal",
+              "en": "F.Paste · Front solder paste"
+            }
+          },
+          {
+            "image": "robot-pcb-05.png",
+            "page": 5,
+            "short": "F.Silkscreen",
+            "caption": {
+              "es": "F.Silkscreen · Serigrafía frontal",
+              "en": "F.Silkscreen · Front silkscreen"
+            }
+          },
+          {
+            "image": "robot-pcb-07.png",
+            "page": 7,
+            "short": "F.Mask",
+            "caption": {
+              "es": "F.Mask · Máscara frontal",
+              "en": "F.Mask · Front solder mask"
+            }
+          },
+          {
+            "image": "robot-pcb-08.png",
+            "page": 8,
+            "short": "B.Mask",
+            "caption": {
+              "es": "B.Mask · Máscara posterior",
+              "en": "B.Mask · Back solder mask"
+            }
+          },
+          {
+            "image": "robot-pcb-09.png",
+            "page": 9,
+            "short": "Edge.Cuts",
+            "caption": {
+              "es": "Edge.Cuts · Contorno de placa",
+              "en": "Edge.Cuts · Board outline"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "master-control-2",
+    "team": 1,
+    "featured": true,
+    "tags": [
+      {
+        "es": "Sistemas digitales",
+        "en": "Digital systems"
+      },
+      {
+        "es": "Audio",
+        "en": "Audio"
+      },
+      {
+        "es": "KiCad",
+        "en": "KiCad"
+      }
+    ],
+    "image": "audio.jpg",
+    "alt": {
+      "es": "Detalle de la hoja de audio con el DAC PCM5102A y sus conexiones.",
+      "en": "Audio schematic detail showing the PCM5102A DAC and its connections."
+    },
+    "context": {
+      "es": "Diseño personal",
+      "en": "Personal design"
+    },
+    "period": {
+      "es": "Planos de 2025 y 2026",
+      "en": "Drawings dated 2025 and 2026"
+    },
+    "title": {
+      "es": "Master Control 2.0 · Tarjeta madre",
+      "en": "Master Control 2.0 · Mainboard"
+    },
+    "status": {
+      "es": "Diseño esquemático",
+      "en": "Schematic design"
+    },
+    "summary": {
+      "es": "Tarjeta madre y módulo de expansión para una consola domótica con audio digital, video y conectividad.",
+      "en": "Mainboard and expansion module for a home automation console with digital audio, video and wireless connectivity."
+    },
+    "role": {
+      "es": "Diseñé de forma independiente los esquemáticos de la tarjeta madre y del módulo de expansión.",
+      "en": "I independently designed the schematics for the mainboard and expansion module."
+    },
+    "cv": {
+      "es": "Diseñé la tarjeta madre y el módulo de expansión a nivel esquemático, con puente QRB2210–STM32U585 y una cadena de audio I²S.",
+      "en": "Designed mainboard and expansion-module schematics with a QRB2210–STM32U585 bridge and an I²S audio chain."
+    },
+    "problem": {
+      "es": "La segunda versión busca reunir interfaz gráfica, conectividad inalámbrica, audio y módulos de expansión en una consola con capacidad prevista para asistencia por IA.",
+      "en": "The second version brings display, wireless connectivity, audio and expansion modules into one console intended to support AI assistance."
+    },
+    "solution": {
+      "es": "El diseño asigna la coordinación al Qualcomm Dragonwing QRB2210 y la comunicación con subsistemas al STM32U585. Se reservan un ESP32-C3 para Wi-Fi y un ESP32-WROVER-E para Bluetooth y audio.",
+      "en": "The design assigns system coordination to a Qualcomm Dragonwing QRB2210 and subsystem communication to an STM32U585. An ESP32-C3 is allocated to Wi-Fi and an ESP32-WROVER-E to Bluetooth and audio."
+    },
+    "hardware": {
+      "es": "La hoja de audio conecta un DAC PCM5102A, filtrado activo con NE5532 y amplificación con TPA3118D2DAPR. Las hojas de video incluyen ANX7625BN, TPS65987D y SN65DP159. El módulo de expansión usa un ATmega2560. El objetivo declarado para el filtro es una banda de 20 Hz a 20 kHz con topología Sallen-Key de tercer orden. Su respuesta queda pendiente de caracterización.",
+      "en": "The audio sheet connects a PCM5102A DAC, NE5532 active filtering and TPA3118D2DAPR amplification. The video sheets include an ANX7625BN, TPS65987D and SN65DP159. The expansion module uses an ATmega2560. The stated filter target is a 20 Hz to 20 kHz passband with a third-order Sallen-Key topology. Its frequency response remains to be characterized."
+    },
+    "result": {
+      "es": "El resultado documentado son 18 hojas de la tarjeta madre y 4 del módulo de expansión en KiCad. El alcance acreditado llega al diseño de circuitos.",
+      "en": "The design record comprises 18 mainboard sheets and 4 expansion-module sheets in KiCad. The documented milestone is circuit design."
+    },
+    "improve": {
+      "es": "Siguiente prueba propuesta: verificar la respuesta en frecuencia del filtro y la secuencia de arranque de la tarjeta antes de integrar audio y video.",
+      "en": "Proposed next test: verify filter frequency response and the board power-up sequence before integrating audio and video."
+    },
+    "gallery": [],
+    "software": {
+      "es": "El diseño prevé un puente entre MPU y MCU y audio I²S desde el ESP32-WROVER-E. La reproducción Bluetooth y la asistencia por IA son funciones previstas.",
+      "en": "The design specifies an MPU–MCU bridge and I²S audio from the ESP32-WROVER-E. Bluetooth playback and AI assistance are intended functions."
+    },
+    "blocks": [
+      {
+        "label": {
+          "es": "Fuente de audio",
+          "en": "Audio source"
+        },
+        "detail": {
+          "es": "ESP32-WROVER-E",
+          "en": "ESP32-WROVER-E"
+        }
+      },
+      {
+        "label": {
+          "es": "Conversión",
+          "en": "Conversion"
+        },
+        "detail": {
+          "es": "I²S · DAC PCM5102A",
+          "en": "I²S · PCM5102A DAC"
+        }
+      },
+      {
+        "label": {
+          "es": "Filtrado activo",
+          "en": "Active filtering"
+        },
+        "detail": {
+          "es": "NE5532",
+          "en": "NE5532"
+        }
+      },
+      {
+        "label": {
+          "es": "Potencia",
+          "en": "Power stage"
+        },
+        "detail": {
+          "es": "TPA3118D2DAPR",
+          "en": "TPA3118D2DAPR"
+        }
+      }
+    ],
+    "designs": [
+      {
+        "kind": "schematic",
+        "file": "master-control-2-esquematico.pdf",
+        "title": {
+          "es": "Esquemático completo de la tarjeta madre",
+          "en": "Complete mainboard schematic"
+        },
+        "subtitle": {
+          "es": "18 hojas jerárquicas en KiCad · QRB-2210, STM32U585, LPDDR4x/eMMC, PMIC, cadena de audio I²S y video DP a HDMI",
+          "en": "18 hierarchical KiCad sheets · QRB-2210, STM32U585, LPDDR4x/eMMC, PMIC, I²S audio chain and DP-to-HDMI video"
+        },
+        "sheets": [
+          {
+            "image": "mc2-sch-01.png",
+            "page": 1,
+            "short": "Pág. 1 (1/18)",
+            "short_en": "P. 1 (1/18)",
+            "caption": {
+              "es": "Página 1 (Hoja 1/18) · Arranque y enlace de potencia (Master.kicad_sch)",
+              "en": "Page 1 (Sheet 1/18) · Boot-up and power interface (Master.kicad_sch)"
+            },
+            "thumb": "mc2-sch-01-thumb.png"
+          },
+          {
+            "image": "mc2-sch-02.png",
+            "page": 2,
+            "short": "Pág. 2 (2/18)",
+            "short_en": "P. 2 (2/18)",
+            "caption": {
+              "es": "Página 2 (Hoja 2/18) · Unidad maestra · QRB-2210 (Master_P2.kicad_sch)",
+              "en": "Page 2 (Sheet 2/18) · Master unit · QRB-2210 (Master_P2.kicad_sch)"
+            },
+            "thumb": "mc2-sch-02-thumb.png"
+          },
+          {
+            "image": "mc2-sch-03.png",
+            "page": 3,
+            "short": "Pág. 3 (3/18)",
+            "short_en": "P. 3 (3/18)",
+            "caption": {
+              "es": "Página 3 (Hoja 3/18) · Unidad de control · ATmega2560 (Master_P3.kicad_sch)",
+              "en": "Page 3 (Sheet 3/18) · Control unit · ATmega2560 (Master_P3.kicad_sch)"
+            },
+            "thumb": "mc2-sch-03-thumb.png"
+          },
+          {
+            "image": "mc2-sch-04.png",
+            "page": 4,
+            "short": "Pág. 4 (5/18)",
+            "short_en": "P. 4 (5/18)",
+            "caption": {
+              "es": "Página 4 (Hoja 5/18) · Indicadores visuales y control (Temp.kicad_sch)",
+              "en": "Page 4 (Sheet 5/18) · Visuals and control (Temp.kicad_sch)"
+            },
+            "thumb": "mc2-sch-04-thumb.png"
+          },
+          {
+            "image": "mc2-sch-05.png",
+            "page": 5,
+            "short": "Pág. 5 (4/18)",
+            "short_en": "P. 5 (4/18)",
+            "caption": {
+              "es": "Página 5 (Hoja 4/18) · Cadena de audio I²S y etapa ambiental (Master_P4.kicad_sch)",
+              "en": "Page 5 (Sheet 4/18) · I²S audio chain and environmental stage (Master_P4.kicad_sch)"
+            },
+            "thumb": "mc2-sch-05-thumb.png"
+          },
+          {
+            "image": "mc2-sch-06.png",
+            "page": 6,
+            "short": "Pág. 6 (6/18)",
+            "short_en": "P. 6 (6/18)",
+            "caption": {
+              "es": "Página 6 (Hoja 6/18) · Etapa de potencia · Reguladores VRM (Potc.kicad_sch)",
+              "en": "Page 6 (Sheet 6/18) · Power stage · VRM regulators (Potc.kicad_sch)"
+            },
+            "thumb": "mc2-sch-06-thumb.png"
+          },
+          {
+            "image": "mc2-sch-07.png",
+            "page": 7,
+            "short": "Pág. 7 (15/18)",
+            "short_en": "P. 7 (15/18)",
+            "caption": {
+              "es": "Página 7 (Hoja 15/18) · Alimentación de CI · PMIC 1 (pmic.kicad_sch)",
+              "en": "Page 7 (Sheet 15/18) · IC power stage · PMIC 1 (pmic.kicad_sch)"
+            },
+            "thumb": "mc2-sch-07-thumb.png"
+          },
+          {
+            "image": "mc2-sch-08.png",
+            "page": 8,
+            "short": "Pág. 8 (16/18)",
+            "short_en": "P. 8 (16/18)",
+            "caption": {
+              "es": "Página 8 (Hoja 16/18) · Alimentación de CI · PMIC 2 (pmic1.kicad_sch)",
+              "en": "Page 8 (Sheet 16/18) · IC power stage · PMIC 2 (pmic1.kicad_sch)"
+            },
+            "thumb": "mc2-sch-08-thumb.png"
+          },
+          {
+            "image": "mc2-sch-09.png",
+            "page": 9,
+            "short": "Pág. 9 (17/18)",
+            "short_en": "P. 9 (17/18)",
+            "caption": {
+              "es": "Página 9 (Hoja 17/18) · Alimentación de CI · Salidas LDO del PMIC (pmic2.kicad_sch)",
+              "en": "Page 9 (Sheet 17/18) · IC power stage · PMIC LDO rails (pmic2.kicad_sch)"
+            },
+            "thumb": "mc2-sch-09-thumb.png"
+          },
+          {
+            "image": "mc2-sch-10.png",
+            "page": 10,
+            "short": "Pág. 10 (7/18)",
+            "short_en": "P. 10 (7/18)",
+            "caption": {
+              "es": "Página 10 (Hoja 7/18) · Memoria RAM LPDDR4x y eMMC (Master_Mem.kicad_sch)",
+              "en": "Page 10 (Sheet 7/18) · LPDDR4x RAM and eMMC memory (Master_Mem.kicad_sch)"
+            },
+            "thumb": "mc2-sch-10-thumb.png"
+          },
+          {
+            "image": "mc2-sch-11.png",
+            "page": 11,
+            "short": "Pág. 11 (8/18)",
+            "short_en": "P. 11 (8/18)",
+            "caption": {
+              "es": "Página 11 (Hoja 8/18) · Puente intermediario · STM32U585 y traslación de nivel (Master_Interm.kicad_sch)",
+              "en": "Page 11 (Sheet 8/18) · Intermediary bridge · STM32U585 and level shifters (Master_Interm.kicad_sch)"
+            },
+            "thumb": "mc2-sch-11-thumb.png"
+          },
+          {
+            "image": "mc2-sch-12.png",
+            "page": 12,
+            "short": "Pág. 12 (9/18)",
+            "short_en": "P. 12 (9/18)",
+            "caption": {
+              "es": "Página 12 (Hoja 9/18) · Módulo Wi-Fi · ESP32-C3 (WiFi.kicad_sch)",
+              "en": "Page 12 (Sheet 9/18) · Wi-Fi module · ESP32-C3 (WiFi.kicad_sch)"
+            },
+            "thumb": "mc2-sch-12-thumb.png"
+          },
+          {
+            "image": "mc2-sch-13.png",
+            "page": 13,
+            "short": "Pág. 13 (10/18)",
+            "short_en": "P. 13 (10/18)",
+            "caption": {
+              "es": "Página 13 (Hoja 10/18) · Alimentación y desacoplo del QRB-2210 (MasterGND.kicad_sch)",
+              "en": "Page 13 (Sheet 10/18) · QRB-2210 power and decoupling (MasterGND.kicad_sch)"
+            },
+            "thumb": "mc2-sch-13-thumb.png"
+          },
+          {
+            "image": "mc2-sch-14.png",
+            "page": 14,
+            "short": "Pág. 14 (11/18)",
+            "short_en": "P. 14 (11/18)",
+            "caption": {
+              "es": "Página 14 (Hoja 11/18) · Supervisión y BIOS maestro (bios.kicad_sch)",
+              "en": "Page 14 (Sheet 11/18) · System supervision and master BIOS (bios.kicad_sch)"
+            },
+            "thumb": "mc2-sch-14-thumb.png"
+          },
+          {
+            "image": "mc2-sch-15.png",
+            "page": 15,
+            "short": "Pág. 15 (12/18)",
+            "short_en": "P. 15 (12/18)",
+            "caption": {
+              "es": "Página 15 (Hoja 12/18) · Controladores PWM de ventilación (vent.kicad_sch)",
+              "en": "Page 15 (Sheet 12/18) · Fan PWM controllers (vent.kicad_sch)"
+            },
+            "thumb": "mc2-sch-15-thumb.png"
+          },
+          {
+            "image": "mc2-sch-16.png",
+            "page": 16,
+            "short": "Pág. 16 (13/18)",
+            "short_en": "P. 16 (13/18)",
+            "caption": {
+              "es": "Página 16 (Hoja 13/18) · Medición de tensión · INA128 (vms.kicad_sch)",
+              "en": "Page 16 (Sheet 13/18) · Voltage measurement unit · INA128 (vms.kicad_sch)"
+            },
+            "thumb": "mc2-sch-16-thumb.png"
+          },
+          {
+            "image": "mc2-sch-17.png",
+            "page": 17,
+            "short": "Pág. 17 (14/18)",
+            "short_en": "P. 17 (14/18)",
+            "caption": {
+              "es": "Página 17 (Hoja 14/18) · USB-TTL y puente MIPI-DSI a DisplayPort · ANX7625BN (usbbios.kicad_sch)",
+              "en": "Page 17 (Sheet 14/18) · USB-TTL and MIPI-DSI to DisplayPort bridge · ANX7625BN (usbbios.kicad_sch)"
+            },
+            "thumb": "mc2-sch-17-thumb.png"
+          },
+          {
+            "image": "mc2-sch-18.png",
+            "page": 18,
+            "short": "Pág. 18 (18/18)",
+            "short_en": "P. 18 (18/18)",
+            "caption": {
+              "es": "Página 18 (Hoja 18/18) · Protocolo de video DP a HDMI y concentrador USB (hdmi.kicad_sch)",
+              "en": "Page 18 (Sheet 18/18) · DP to HDMI video protocol and USB hub (hdmi.kicad_sch)"
+            },
+            "thumb": "mc2-sch-18-thumb.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "master-control",
+    "team": 7,
+    "featured": true,
+    "tags": [
+      {
+        "es": "Domótica",
+        "en": "Home automation"
+      },
+      {
+        "es": "PIC",
+        "en": "PIC"
+      },
+      {
+        "es": "I²C",
+        "en": "I²C"
+      }
+    ],
+    "image": "master.jpg",
+    "alt": {
+      "es": "Consola física Master Control con pantalla central, controles e indicadores frontales.",
+      "en": "Physical Master Control console with a central display, front controls and indicators."
+    },
+    "context": {
+      "es": "Sistemas con Microcontrolador · 5.º semestre · UABC",
+      "en": "Microcontroller Systems · 5th semester · UABC"
+    },
+    "period": {
+      "es": "Noviembre de 2025",
+      "en": "November 2025"
+    },
+    "title": {
+      "es": "Master Control · Consola domótica",
+      "en": "Master Control · Home automation console"
+    },
+    "status": {
+      "es": "Prototipo montado",
+      "en": "Assembled prototype"
+    },
+    "summary": {
+      "es": "Una interfaz Nextion concentra el control de iluminación, temperatura y alarma.",
+      "en": "A Nextion interface centralizes lighting, temperature and alarm functions."
+    },
+    "role": {
+      "es": "Diseñé el circuito completo, realicé el montaje físico y programé el microcontrolador maestro y la interfaz de usuario.",
+      "en": "I designed the circuit, assembled the hardware and programmed the main microcontroller and user interface."
+    },
+    "cv": {
+      "es": "Diseñé y monté el circuito. Programé el PIC18F4550 maestro y la interfaz Nextion para supervisar los módulos de la consola.",
+      "en": "Designed and assembled the circuit. Programmed the PIC18F4550 main controller and Nextion interface to monitor the console modules."
+    },
+    "problem": {
+      "es": "La consola debía permitir que una persona operara iluminación, temperatura y alarma desde una misma pantalla, aunque cada módulo tuviera su propio controlador.",
+      "en": "The console needed to give users a single screen for lighting, temperature and alarms, with separate controllers serving each module."
+    },
+    "solution": {
+      "es": "El PIC18F4550 coordina los módulos por I²C. El PIC16F877A atiende el control de usuario y la pantalla Nextion presenta los estados y recibe órdenes táctiles.",
+      "en": "A PIC18F4550 coordinates modules over I²C. A PIC16F877A handles user controls, while the Nextion display shows system state and accepts touch commands."
+    },
+    "hardware": {
+      "es": "Consola con pantalla táctil Nextion NX4827P043, módulos con ATmega328P, sensores de temperatura y presencia y tiras LED.",
+      "en": "Console with a Nextion NX4827P043 touchscreen, ATmega328P-based modules, temperature and presence sensors, and LED strips."
+    },
+    "software": {
+      "es": "La interfaz intercambia comandos por enlace serie. El maestro coordina las órdenes de los módulos distribuidos.",
+      "en": "The interface exchanges commands over a serial link. The main controller coordinates commands for the distributed modules."
+    },
+    "result": {
+      "es": "El equipo documentó navegación en pantalla, cambios de iluminación, lectura de temperatura y activación de alarmas. El enlace Bluetooth con la aplicación móvil quedó sin funcionar en las pruebas.",
+      "en": "The team documented touchscreen navigation, lighting changes, temperature readout and alarm activation. The mobile app’s Bluetooth link did not work in testing."
+    },
+    "improve": {
+      "es": "Aprendí a distribuir tareas entre varios microcontroladores y a programar los cambios de pantalla en Nextion.",
+      "en": "I learned to distribute tasks among microcontrollers and program screen changes on the Nextion."
+    },
+    "gallery": [
+      {
+        "image": "master-montaje.jpg",
+        "caption": {
+          "es": "Montaje físico de los módulos de la consola.",
+          "en": "Wired assembly of the console modules."
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "label": {
+          "es": "Interfaz táctil",
+          "en": "Touch interface"
+        },
+        "detail": {
+          "es": "Nextion",
+          "en": "Nextion"
+        }
+      },
+      {
+        "label": {
+          "es": "Control de usuario",
+          "en": "User controls"
+        },
+        "detail": {
+          "es": "PIC16F877A",
+          "en": "PIC16F877A"
+        }
+      },
+      {
+        "label": {
+          "es": "Coordinación",
+          "en": "Coordination"
+        },
+        "detail": {
+          "es": "PIC18F4550 · I²C",
+          "en": "PIC18F4550 · I²C"
+        }
+      },
+      {
+        "label": {
+          "es": "Módulos",
+          "en": "Modules"
+        },
+        "detail": {
+          "es": "Iluminación · temperatura · alarma",
+          "en": "Lighting · temperature · alarm"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ambientometro",
+    "team": 3,
+    "featured": true,
+    "tags": [
+      {
+        "es": "Instrumentación",
+        "en": "Instrumentation"
+      },
+      {
+        "es": "Sensores",
+        "en": "Sensors"
+      },
+      {
+        "es": "PCB",
+        "en": "PCB"
+      }
+    ],
+    "image": "ambiente.jpg",
+    "alt": {
+      "es": "Trazado de cobre de la placa del Ambientómetro, con su contorno escalonado y conectores.",
+      "en": "Copper layout of the indoor air monitor PCB with its stepped outline and connector footprints."
+    },
+    "context": {
+      "es": "Instrumentación · UABC",
+      "en": "Instrumentation · UABC"
+    },
+    "period": {
+      "es": "Esquemático de abril de 2026",
+      "en": "Schematic dated April 2026"
+    },
+    "title": {
+      "es": "Ambientómetro para interiores",
+      "en": "Indoor air quality monitor"
+    },
+    "status": {
+      "es": "Anteproyecto",
+      "en": "Design proposal"
+    },
+    "summary": {
+      "es": "Diseño de un instrumento que reúne indicadores de aire interior y temperatura en una sola placa.",
+      "en": "A single-board instrument design for indoor air indicators and temperature."
+    },
+    "role": {
+      "es": "Diseñé el circuito completo y la PCB del instrumento.",
+      "en": "I designed the complete circuit and the instrument PCB."
+    },
+    "cv": {
+      "es": "Diseñé, como anteproyecto, el circuito y la PCB para integrar sensores de aire y acondicionar un termistor con un puente y un INA128.",
+      "en": "Designed the proposed circuit and PCB to integrate air sensors and condition a thermistor using a bridge and an INA128."
+    },
+    "problem": {
+      "es": "El equipo propuso un instrumento que permitiera interpretar las condiciones de un espacio cerrado mediante una lectura local y un indicador visual.",
+      "en": "The team proposed an instrument for interpreting indoor conditions through a local readout and a visual indicator."
+    },
+    "solution": {
+      "es": "El diseño reúne los canales de temperatura y gases en un Arduino Nano ESP32. Una pantalla OLED y una aguja accionada por servomotor ofrecen dos formas de leer el estado ambiental.",
+      "en": "An Arduino Nano ESP32 receives the temperature and gas channels. An OLED display and a servo-driven pointer provide two ways to read environmental conditions."
+    },
+    "hardware": {
+      "es": "El SGP30 aporta indicadores de TVOC y CO₂ equivalente (eCO₂). El MQ-2 se propone para humo y gases combustibles. Un puente con termistor NTC y un INA128 acondicionan la señal de temperatura.",
+      "en": "An SGP30 provides TVOC and equivalent CO₂ (eCO₂) indicators. An MQ-2 is proposed for smoke and combustible gases. An NTC bridge and INA128 condition the temperature signal."
+    },
+    "result": {
+      "es": "El equipo presentó el anteproyecto. La evidencia de diseño incluye el esquemático en KiCad y las capas de la PCB. El alcance terminó antes de fabricación y calibración.",
+      "en": "The team presented the design proposal. Evidence includes the KiCad schematic and PCB layers. The project ended before fabrication and calibration."
+    },
+    "improve": {
+      "es": "Una siguiente revisión podría comparar el canal NTC con una referencia y definir cómo se traducen las lecturas de gas al movimiento de la aguja.",
+      "en": "A future revision could compare the NTC channel against a reference and define how the gas readings map to pointer position."
+    },
+    "gallery": [],
+    "blocks": [
+      {
+        "label": {
+          "es": "Entradas",
+          "en": "Inputs"
+        },
+        "detail": {
+          "es": "SGP30 · MQ-2 · termistor NTC",
+          "en": "SGP30 · MQ-2 · NTC thermistor"
+        }
+      },
+      {
+        "label": {
+          "es": "Adquisición",
+          "en": "Acquisition"
+        },
+        "detail": {
+          "es": "Arduino Nano ESP32 · canal NTC con INA128",
+          "en": "Arduino Nano ESP32 · NTC channel with INA128"
+        }
+      },
+      {
+        "label": {
+          "es": "Indicadores",
+          "en": "Indicators"
+        },
+        "detail": {
+          "es": "Pantalla OLED y aguja con servomotor",
+          "en": "OLED display and servo-driven pointer"
+        }
+      }
+    ],
+    "designs": [
+      {
+        "kind": "schematic",
+        "file": "ambientometro-esquematico.pdf",
+        "title": {
+          "es": "Esquemático completo",
+          "en": "Complete schematic"
+        },
+        "subtitle": {
+          "es": "1 hoja · Regulación LM317, Arduino Nano ESP32, puente NTC con INA128, SGP30, MQ-2, OLED y servomotor",
+          "en": "1 sheet · LM317 regulation, Arduino Nano ESP32, NTC bridge with INA128, SGP30, MQ-2, OLED and servo"
+        },
+        "sheets": [
+          {
+            "image": "ambientometro-sch-01.png",
+            "page": 1,
+            "short": "1/1",
+            "caption": {
+              "es": "Esquemático completo del Ambientómetro (Ambientometro.kicad_sch)",
+              "en": "Complete indoor air quality monitor schematic (Ambientometro.kicad_sch)"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "pcb",
+        "file": "ambientometro-pcb.pdf",
+        "title": {
+          "es": "Diseño de PCB",
+          "en": "PCB layout"
+        },
+        "subtitle": {
+          "es": "Capas de cobre, pasta, serigrafía, máscara antisoldante y contorno escalonado (8 vistas)",
+          "en": "Copper, paste, silkscreen, solder mask and stepped board outline (8 views)"
+        },
+        "sheets": [
+          {
+            "image": "ambientometro-pcb-01.png",
+            "page": 1,
+            "short": "F.Cu",
+            "caption": {
+              "es": "F.Cu · Cobre frontal",
+              "en": "F.Cu · Front copper"
+            }
+          },
+          {
+            "image": "ambientometro-pcb-02.png",
+            "page": 2,
+            "short": "B.Cu",
+            "caption": {
+              "es": "B.Cu · Cobre posterior",
+              "en": "B.Cu · Back copper"
+            }
+          },
+          {
+            "image": "ambientometro-pcb-03.png",
+            "page": 3,
+            "short": "F.Paste",
+            "caption": {
+              "es": "F.Paste · Pasta frontal",
+              "en": "F.Paste · Front solder paste"
+            }
+          },
+          {
+            "image": "ambientometro-pcb-05.png",
+            "page": 5,
+            "short": "F.Silkscreen",
+            "caption": {
+              "es": "F.Silkscreen · Serigrafía frontal",
+              "en": "F.Silkscreen · Front silkscreen"
+            }
+          },
+          {
+            "image": "ambientometro-pcb-06.png",
+            "page": 6,
+            "short": "B.Silkscreen",
+            "caption": {
+              "es": "B.Silkscreen · Serigrafía posterior",
+              "en": "B.Silkscreen · Back silkscreen"
+            }
+          },
+          {
+            "image": "ambientometro-pcb-07.png",
+            "page": 7,
+            "short": "F.Mask",
+            "caption": {
+              "es": "F.Mask · Máscara frontal",
+              "en": "F.Mask · Front solder mask"
+            }
+          },
+          {
+            "image": "ambientometro-pcb-08.png",
+            "page": 8,
+            "short": "B.Mask",
+            "caption": {
+              "es": "B.Mask · Máscara posterior",
+              "en": "B.Mask · Back solder mask"
+            }
+          },
+          {
+            "image": "ambientometro-pcb-09.png",
+            "page": 9,
+            "short": "Edge.Cuts",
+            "caption": {
+              "es": "Edge.Cuts · Contorno de placa",
+              "en": "Edge.Cuts · Board outline"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
